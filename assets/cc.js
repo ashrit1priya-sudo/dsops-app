@@ -102,6 +102,7 @@
     const r = route();
     document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === (r.tab === 'incident' ? 'incidents' : r.tab)));
     if (r.tab !== 'overview' && S.map) { S.map = null; }
+    if (r.tab !== 'incident') delete view.dataset.inc;
     if (r.tab === 'overview') renderOverview();
     else if (r.tab === 'incidents') renderIncidents();
     else if (r.tab === 'incident') renderIncident();
@@ -192,6 +193,10 @@
     const vmax = Math.max(1, ...Object.values(vills));
     const diagOf = rid => diags.filter(d => d.report_id === rid).sort((a, b) => b.id - a.id)[0];
     const caseEvents = ev.filter(e => e.kind === 'case').length;
+    // keep a comment being typed, and the scroll position, when live updates redraw the page
+    const keep = { t: (view.querySelector('#ctext') || {}).value || '', m: (view.querySelector('#cment') || {}).value || '', a: !!(view.querySelector('#cact') || {}).checked,
+      f: document.activeElement && document.activeElement.id === 'ctext', y: view.scrollTop, same: view.dataset.inc === String(id) };
+    view.dataset.inc = String(id);
     view.innerHTML = `<div class="no-print row" style="margin-bottom:8px"><button class="btn sm" onclick="history.back()">‹ Back</button></div>
       <div class="inc-head"><div class="grow"><div class="row wrap"><h1 class="mono">${E(i.code)}</h1>${DS.levelChip(i.level)}${DS.statusChip(i.status)}
         ${i.escalation ? `<span class="chip outbreak">Escalated</span>` : ''}</div>
@@ -235,6 +240,12 @@
           ${ev.filter(e => e.kind !== 'case').map(e => `<li><span class="t">${DS.fmtDT(e.at)}</span><span class="k" style="background:${{ raised: '#DD6B20', level: '#DD6B20', status: '#0F766E', task: '#2B6CB0', escalation: '#C53030', supplies: '#6B46C1', diagnosis: '#B7791F', instruction: '#B7791F' }[e.kind] || '#8896A8'}"></span><span>${E(e.text)}</span></li>`).join('')}
           ${caseEvents ? `<li><span class="t"></span><span class="k"></span><span class="muted">${caseEvents} more cases added since the alert (see Cases)</span></li>` : ''}</ul></div></div>
       </div></div>`;
+    if (keep.same) {
+      const ct = view.querySelector('#ctext'); if (ct) { ct.value = keep.t; if (keep.f) { ct.focus(); ct.setSelectionRange(ct.value.length, ct.value.length); } }
+      if (view.querySelector('#cment')) view.querySelector('#cment').value = keep.m;
+      if (view.querySelector('#cact')) view.querySelector('#cact').checked = keep.a;
+      view.scrollTop = keep.y;
+    }
     bindIncident(i, tasks, reps);
   }
   function actionButtons(i) {
@@ -292,7 +303,8 @@
       const text = view.querySelector('#ctext').value.trim(); if (!text) return;
       const m = view.querySelector('#cment').value;
       pc.disabled = true;
-      try { await DS.rpc('comment_add', { p: { incident_id: i.id, text, mentions: m ? [m] : [], needs_action: view.querySelector('#cact').checked } }); DS.toast(m ? 'Posted; ' + DS.who(m).name + ' notified' : 'Posted'); renderIncident(); }
+      try { await DS.rpc('comment_add', { p: { incident_id: i.id, text, mentions: m ? [m] : [], needs_action: view.querySelector('#cact').checked } }); DS.toast(m ? 'Posted; ' + DS.who(m).name + ' notified' : 'Posted');
+        view.querySelector('#ctext').value = ''; view.querySelector('#cment').value = ''; view.querySelector('#cact').checked = false; renderIncident(); }
       catch (e) { pc.disabled = false; }
     };
     bindReq(view);
