@@ -1239,7 +1239,7 @@ create or replace function surv._seed_history(p_end date) returns int language p
 declare b record; w date; d int; rf numeric; lam numeric; s text; r1 numeric; r2 numeric; r3 numeric; n2 numeric; pop numeric; n int := 0;
 begin
   perform setseed(0.0820);
-  delete from surv.weekly; delete from surv.rain;
+  delete from surv.weekly where true; delete from surv.rain where true;
   for b in select * from ref.block loop
     for w in select generate_series(p_end - 7 * 107, p_end - 7, interval '7 days')::date loop
       rf := case when w >= p_end - 7 * 6 then 1.45 else 0.45 + 1.1 * random() end;
@@ -1274,7 +1274,7 @@ end $$;
 create or replace function surv._seed_stock() returns void language plpgsql security definer set search_path = '' as $$
 declare f record;
 begin
-  delete from surv.stock;
+  delete from surv.stock where true;
   for f in select * from ref.facility loop
     insert into surv.stock(facility_id, item_id, qty, min_qty, daily_use, expiry)
     select f.id, x.item, (x.q * m)::int, (x.mn * m)::int, x.u * m, (date '2027-03-31' + (x.e || ' days')::interval)::date
