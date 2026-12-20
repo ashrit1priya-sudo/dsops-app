@@ -267,6 +267,8 @@ end $$;
 create or replace function surv._reset() returns jsonb language plpgsql security definer set search_path = '' as $$
 declare n int;
 begin
+  -- wait for any running tick to finish, and keep new ticks out, so the reset cannot deadlock with them
+  perform pg_advisory_xact_lock(424242);
   truncate surv.sim_queue, surv.escalation, surv.comment, surv.message, surv.stock_move, surv.requisition, surv.diagnosis,
     surv.incident_event, surv.task, surv.report, surv.incident restart identity;
   delete from surv.person where uid not like 'S-%';
