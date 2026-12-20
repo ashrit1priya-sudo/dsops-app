@@ -3,7 +3,7 @@
    and all changes go through checked database functions. */
 window.DS_CONFIG = {
   supabaseUrl: 'https://mboidbwfvgrddrtaelue.supabase.co',
-  supabaseKey: 'PUBLISHABLE_KEY',
+  supabaseKey: 'sb_publishable_QYTaqvfIOG-ENBcn8_wLzg_Gv7ZD_DV',
   district: 'KHUNTI',
   tz: 'Asia/Kolkata'
 };
