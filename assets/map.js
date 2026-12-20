@@ -9,9 +9,9 @@
     if (window.L) {
       const d = DS.by.district[(window.DS_CONFIG || {}).district] || { lat: 22.98, lon: 85.27, zoom: 10 };
       const map = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: true }).setView([+d.lat, +d.lon], 10);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        maxZoom: 16, subdomains: 'abcd',
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 16, className: 'ds-tiles',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
       st.map = map;
       st.base = L.layerGroup().addTo(map);

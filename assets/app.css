@@ -206,3 +206,4 @@ body.home{background:linear-gradient(180deg,var(--ink) 0,var(--ink) 300px,var(--
   .card{box-shadow:none;break-inside:avoid}
 }
 @media(max-width:1100px){.overview{grid-template-columns:1fr;height:auto}#map{height:420px}.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+.ds-tiles{filter:grayscale(.75) brightness(1.06) contrast(.92)}
