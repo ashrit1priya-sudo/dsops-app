@@ -67,7 +67,12 @@
       } else if (p.eventType === 'UPDATE' && p.new && p.old && p.new.level !== p.old.level && p.new.level === 'warning') { DS.beep(); }
       later('inc', async () => { await loadIncidents(); refresh(); });
     });
-    DS.on('db:report', p => { if (p.new) { S.rep72.push(p.new); later('rep', refresh, 600); } });
+    DS.on('db:report', p => {
+      if (!p.new || !p.new.id) return;
+      const k = S.rep72.findIndex(r => r.id === p.new.id);
+      if (k >= 0) S.rep72[k] = p.new; else S.rep72.push(p.new);
+      later('rep', refresh, 600);
+    });
     DS.on('db:task', () => later('task', async () => { await loadTasks(); refresh(); }));
     DS.on('db:escalation', p => { if (p.eventType === 'INSERT') DS.toast('Escalation: ' + (p.new.text || '').slice(0, 90), 'alert'); later('esc', async () => { await loadEsc(); refresh(); }); });
     DS.on('db:requisition', () => later('req', async () => { await loadReqs(); refresh(); }));

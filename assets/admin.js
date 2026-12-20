@@ -4,7 +4,7 @@
   const view = document.getElementById('view');
   const S = { state: null, queue: [], audit: [] };
   const SCRIPTS = [
-    ['dengue', 'Dengue cluster after rains', 'Murhu block. Fever with rash, bleeding or joint pain across three sub-centres, partly by SMS. The cluster alert fires in about 30 seconds; CHC Murhu runs short of dengue tests and the lab confirms dengue. About 3½ minutes.'],
+    ['dengue', 'Dengue cluster after rains', 'Murhu block. Fever with rash, bleeding or joint pain across three sub-centres, partly by SMS. The cluster alert fires in under a minute; CHC Murhu runs short of dengue tests and the lab confirms dengue. About 3 minutes.'],
     ['cholera', 'Cholera from a contaminated well', 'Tapkara, Torpa block. Watery diarrhoea and vomiting in one catchment, starting with an SMS from the Sahiya. The threshold alert fires in about a minute; CHC Torpa uses cholera tests. About 2½ minutes.'],
     ['unknown', 'Unknown fever with rash and jaundice', 'Arki block. Symptoms that match no known condition; flagged as a possible new syndrome after the third case. About 1½ minutes.']];
 

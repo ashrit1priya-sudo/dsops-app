@@ -1,9 +1,9 @@
 /* DSOPS service worker: keeps the screens usable offline (the field app queues reports until it is back online).
    Calls to the demo database always go to the network. */
-const VERSION = 'dsops-v2';
+const VERSION = 'dsops-v3';
 const SHELL = ['./', 'index.html', 'field.html', 'cc.html', 'facility.html', 'admin.html', 'manifest.webmanifest',
-  'assets/app.css?v=2', 'assets/config.js?v=2', 'assets/core.js?v=2', 'assets/field.js?v=2', 'assets/cc.js?v=2', 'assets/map.js?v=2',
-  'assets/forecast.js?v=2', 'assets/facility.js?v=2', 'assets/admin.js?v=2', 'assets/img/icon-192.png', 'assets/img/ehealthflex-logo.png',
+  'assets/app.css?v=2', 'assets/config.js?v=2', 'assets/core.js?v=2', 'assets/field.js?v=2', 'assets/cc.js?v=3', 'assets/map.js?v=2',
+  'assets/forecast.js?v=2', 'assets/facility.js?v=2', 'assets/admin.js?v=3', 'assets/img/icon-192.png', 'assets/img/ehealthflex-logo.png',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { mode: u.startsWith('http') ? 'cors' : 'same-origin' })).catch(() => {})))).then(() => self.skipWaiting()));
