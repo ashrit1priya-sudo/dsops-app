@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=1">
+<title>DSOPS · District command centre</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body class="cc" data-screen="cc">
+<header class="topbar"><div class="brand"><img src="assets/img/ehealthflex-logo.png" alt="eHealthFlex"><span class="name">DSOPS<small>by eHealthFlex</small></span></div>
+<div class="sep"></div><div class="small" id="district" style="opacity:.85"></div><div class="sep"></div><div class="clock" id="clock"></div>
+<span class="chip synthetic" style="margin-left:6px">Demo · synthetic data</span>
+<button class="tbtn right" id="msgs">✉ Messages <span class="badge hide" id="msgs-badge">0</span></button>
+<a class="tbtn" href="admin.html" target="_blank">Demo controls</a>
+<div class="who" id="who"></div></header>
+<div class="cc-main"><nav class="nav">
+<button data-nav="overview">◉ Overview</button>
+<button data-nav="incidents">⚠ Alerts <span class="badge hide">0</span></button>
+<button data-nav="tasks">✓ Tasks <span class="badge hide">0</span></button>
+<button data-nav="supplies">▤ Supplies <span class="badge hide">0</span></button>
+<button data-nav="forecast">↗ Forecast</button>
+<button data-nav="reports">▦ Reports</button>
+<div class="foot">Khunti, Jharkhand · demo district. Names, people, IDs and cases are synthetic. Village positions are approximate.</div>
+</nav><main class="view" id="view"><div class="empty">Loading…</div></main></div>
+<aside class="drawer" id="drawer"></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js?v=1"></script>
+<script src="assets/core.js?v=1"></script>
+<script src="assets/map.js?v=1"></script>
+<script src="assets/forecast.js?v=1"></script>
+<script src="assets/cc.js?v=1"></script>
+</body>
+</html>

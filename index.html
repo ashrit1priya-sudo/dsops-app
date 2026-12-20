@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1A2B">
+<title>DSOPS by eHealthFlex · live demo</title>
+<meta name="description" content="DSOPS by eHealthFlex: disease surveillance and outbreak response. Live demo on synthetic data.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=1">
+</head>
+<body class="home" data-screen="home">
+<div class="home-wrap">
+  <div class="home-head"><img src="assets/img/ehealthflex-logo.png" alt="eHealthFlex"><span class="b" style="font-size:18px">DSOPS</span>
+    <span class="chip synthetic" style="margin-left:auto">Demo · all data synthetic</span></div>
+  <div class="hero"><h1>Disease surveillance and outbreak response</h1>
+    <p>A field report on a phone becomes an explained alert on the district command centre, and the response is assigned, escalated, supplied and tracked to closure. This demo runs on a synthetic population of Khunti district, Jharkhand.</p></div>
+  <div class="card" style="margin-bottom:16px"><div class="bd row wrap" style="gap:18px;align-items:flex-start">
+    <div class="grow" style="min-width:260px"><h2>How to run the demo</h2>
+      <ol class="small" style="padding-left:18px;margin-top:8px;line-height:1.7">
+        <li>On the laptop, open the <b>district command centre</b> as Dr Neha Sinha (district surveillance officer).</li>
+        <li>On a phone, scan the code to open the <b>field app</b> as Sunita Munda, Sahiya at HSC Murhu.</li>
+        <li>Report a case from the phone, or start a demo script from <b>Demo controls</b>. Watch the alert arrive, then acknowledge, investigate, declare and respond.</li>
+        <li>Reset the demo before each meeting.</li></ol></div>
+    <div class="center"><div id="qr" style="width:150px;height:150px;margin:0 auto"></div><div class="tiny muted" style="margin-top:4px">Field app on a phone</div></div>
+  </div></div>
+  <div id="for" class="hide card bd small" style="margin-bottom:14px;border-color:var(--warn)"></div>
+  <div id="groups"><div class="empty">Loading demo roles…</div></div>
+  <p class="tiny muted" style="margin-top:22px">Every name, person, ID number and case in this demo is invented. Block names and headquarters are public; village positions are approximate. ABHA numbers shown use a test format and are not real. DSOPS by eHealthFlex Technologies.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/config.js?v=1"></script>
+<script src="assets/core.js?v=1"></script>
+<script>
+(async function () {
+  const E = DS.esc;
+  const base = location.href.replace(/[^/]*(\?.*)?$/, '');
+  try { const q = qrcode(0, 'M'); q.addData(base + 'field.html?as=sahiya-murhu'); q.make(); document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 3, margin: 2 }); } catch (e) {}
+  const want = new URLSearchParams(location.search).get('for');
+  if (want) { const f = document.getElementById('for'); f.classList.remove('hide'); f.textContent = 'Choose a role for the ' + ({ field: 'field app', cc: 'command centre', facility: 'facility screen', admin: 'demo controls' }[want] || want) + ' to continue.'; }
+  await DS.loadRef(true);
+  const G = [['cc', 'District command centre', 'Laptop or large screen', 'cc.html'], ['field', 'Field app', 'Phone · Hindi and English · works offline', 'field.html'],
+    ['facility', 'Facility screen', 'CHC and laboratory', 'facility.html'], ['admin', 'Demo controls', 'Scripts, fast clock and reset', 'admin.html']];
+  const ps = (DS.ref && DS.ref.persona) || [];
+  if (!ps.length) { document.getElementById('groups').innerHTML = '<div class="card bd">Could not reach the demo database. Check the internet connection and reload.</div>'; return; }
+  document.getElementById('groups').innerHTML = G.map(g => `<div style="margin-bottom:18px"><div class="row" style="margin-bottom:8px"><h2>${g[1]}</h2><span class="small muted">${g[2]}</span></div>
+    <div class="persona-grid">${ps.filter(p => p.screen === g[0]).map(p => `<a class="persona" href="${g[3]}?as=${p.id}"><div class="avatar">${E(DS.initials(p.name))}</div>
+      <div class="grow"><div class="b" style="color:var(--text)">${E(p.name)}</div><div class="tiny muted">${E(p.title)}</div></div></a>`).join('')}</div></div>`).join('');
+})();
+</script>
+</body>
+</html>
